@@ -164,7 +164,7 @@ const Settings = ({ localSettings, setLocalSettings, setStorageSettings }) => {
                     </span>
                 }
             </div>
-
+                
             {/* <hr></hr> */}
             {/* FEATURE / BUG / DONATION */}
 
@@ -189,7 +189,7 @@ const Settings = ({ localSettings, setLocalSettings, setStorageSettings }) => {
                 Donate
             </div> */}
           
-
+          {localSettings.general.lastUpdate}
         </div>
     )
 }

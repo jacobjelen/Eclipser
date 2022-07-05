@@ -119,8 +119,12 @@ function getStorageSettings() {
 }
 
 function setStorageSettings(newSettings) {
-  console.log(newSettings)
+  const now = new Date();
+  const updated = now.getDate() + "/" + now.getMonth() + "/" + now.getFullYear()
+  newSettings.general.lastUpdate = updated
+
   chrome.storage.sync.set({ 'settings': newSettings }, () => { console.log('storage settings updated') });
+  console.log(newSettings)
 }
 
 

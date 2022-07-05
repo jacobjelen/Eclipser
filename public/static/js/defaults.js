@@ -31,20 +31,15 @@ const default_settings = {
                     title: 'Feed',
                     active: true,
                     selectors: [
-                        // '[role="feed"]',
-                        // '[aria-label="Stories"]',
-                        // '[aria-label="Create a post"]',
-                        // '[data-pagelet="VideoChatHomeUnit"]',
-                        // '[data-pagelet="VideoChatHomeUnitNoDDD"]'
-                        '.home .newsFeedComposer #contentArea, #m_newsfeed_stream, #MComposer, #MStoriesTray, [role="main"]:not([aria-label="Search Results"]) div:not([data-pagelet="GroupFeed"])>[role="feed"], [data-pagelet="Stories"] '
+                        '.home .newsFeedComposer #contentArea, #m_newsfeed_stream, #MComposer, #MStoriesTray, [role="main"]:not([aria-label="Search Results"]) div:not([data-pagelet="GroupFeed"])>[role="feed"], [data-pagelet="Stories"] ',
+                        '[aria-label="List of Groups"] ~ div [role="main"] [role="feed"][role="feed"][role="feed"], div [data-pagelet="GroupFeed"] [role="feed"]',
+                        '[aria-label="Stories"]'
                     ],
                 },
                 post: {
                     title: 'New Post',
                     active: true,
                     selectors: [
-                        // '[role="feed"]',
-                        // '[aria-label="Stories"]',
                         '[aria-label="Create a post"]',
                         '[data-pagelet="VideoChatHomeUnit"]',
                         '[data-pagelet="VideoChatHomeUnitNoDDD"]'
@@ -53,26 +48,37 @@ const default_settings = {
                 navigation: {
                     title: 'Left Menu',
                     active: true,
-                    selectors: ['[data-pagelet="LeftRail"]'],
-                },
-                likes: {
-                    title: 'Likes & Comments',
-                    active: true,
                     selectors: [
-                        // 'div.cwj9ozl2.tvmbv18p', 
-                        // 'div.stjgntxs.ni8dbmo4.l82x9zwi.uo3d90p7.h905i5nu.monazrh9'
-                        '.commentable_item, .story_body_container + footer, [role="article"] div[data-vc-ignore-dynamic], div[data-pagelet^="FeedUnit_"] div[data-visualcompletion=ignore-dynamic]'
-                    ],
+                        '[data-pagelet="LeftRail"]',
+                        '[role="navigation"]:not([aria-label="Facebook"]):not([aria-label="Account Controls and Settings"])'
+                
+                ], 
                 },
+                // likes: {
+                //     title: 'Likes & Comments',
+                //     active: true,
+                //     selectors: [
+                //         // 'div.cwj9ozl2.tvmbv18p', 
+                //         // 'div.stjgntxs.ni8dbmo4.l82x9zwi.uo3d90p7.h905i5nu.monazrh9'
+                //         '.commentable_item, .story_body_container + footer, [role="article"] div[data-vc-ignore-dynamic], div[data-pagelet^="FeedUnit_"] div[data-visualcompletion=ignore-dynamic] '
+                //     ],
+                // },
                 chat: {
                     title: 'Chat',
                     active: true,
-                    selectors: ['[data-pagelet="ChatTab"]'],
+                    selectors: [
+                        '[data-pagelet="ChatTab"]',
+                    '.fbChatSidebar, #BuddylistPagelet, [data-pagelet="ChatTab"], [aria-label="New Message"], [aria-label="New message"]',
+                    'data-testid="mwchat-tab"'
+                ],
                 },
                 right: {
                     title: 'Right Side Panel',
                     active: true,
-                    selectors: ['[data-pagelet="RightRail"]'],
+                    selectors: [
+                        '[data-pagelet="RightRail"]',
+                        '[role="complementary"]'
+                    ]
                 }
             }
         },

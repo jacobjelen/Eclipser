@@ -11,13 +11,13 @@ const Set = ({ currentDomain, set, domainName, localSettings, setLocalSettings, 
             <div className="setLine">
 
 
-                <div className="setIconEye" >
+                {/* <div className="setIconEye" >
                     {localSettings.domains[domainName].sets[set].active ?
                         <FiEyeOff className="setIconEye_closed passive" />
                         :
                         <FiEye />
                     }
-                </div>
+                </div> */}
 
 
 
