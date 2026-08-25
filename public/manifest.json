@@ -1,41 +1,41 @@
 {
-	"name": "Eclipser - Block Feeds, Hide Distractions!",
+  "name": "Eclipser - Block Feeds, Hide Distractions!",
   "short_name": "Eclipser",
-	"version": "2.0.5",
-	"manifest_version": 3,
-	"description": "Mindful, Focused & Private Browsing",
-	"icons": {
-		"128":"imgs/128.png",
-		"48":"imgs/48.png",
-		"16":"imgs/16.png"
-	},
-  "content_scripts":[
-		{
-			"js": ["/static/js/jquery-3.6.0.min.js","static/js/content.js"],
-			"matches": [ "*://*/*" ],
-			"run_at": "document_start",
-			"css": ["static/css/content.css"]
-		 },{
-			"js": [ "static/js/contentNetflix.js" ],
-			"matches": [ "*://*.netflix.com/*" ],
-			"run_at": "document_start"
-		 }
-	],
+  "version": "2.1.0",
+  "manifest_version": 3,
+  "minimum_chrome_version": "102",
+  "description": "Hide distracting feeds and page sections, block time-wasting sites, and browse with intention.",
+  "icons": {
+    "16": "imgs/16.png",
+    "48": "imgs/48.png",
+    "128": "imgs/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["extension/content.js"],
+      "css": ["extension/content.css"],
+      "run_at": "document_start"
+    }
+  ],
   "action": {
-		"default_popup": "index.html",
-		"default_title": "Eclipser!",
-		"default_icon": "imgs/128.png"
-	},
-	"background": {
-		"service_worker": "background.js"
-	 },
-	"permissions": ["storage"], 
-	"host_permissions": ["<all_urls>"], 
-	"web_accessible_resources": [
-		{
-			"resources": ["static/css/content.css", "imgs/Eclipser_logo.png"],
-			"matches": [ "*://*/*" ],
-			"extension_ids": ["kohioonehhfdggidjcpifjagdcjlkkfb"]
-		}	
-	]
+    "default_popup": "index.html",
+    "default_title": "Eclipser",
+    "default_icon": {
+      "16": "imgs/16.png",
+      "32": "imgs/32.png",
+      "48": "imgs/48.png",
+      "128": "imgs/128.png"
+    }
+  },
+  "background": {
+    "service_worker": "extension/background.js"
+  },
+  "permissions": ["storage", "alarms"],
+  "web_accessible_resources": [
+    {
+      "resources": ["imgs/Eclipser_logo.png"],
+      "matches": ["*://*/*"]
+    }
+  ]
 }

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eclipser content-script test</title>
+    <link rel="stylesheet" href="/dist/extension/content.css" />
+    <style>
+      body { margin: 40px; font: 18px system-ui; }
+      section { margin: 24px 0; padding: 30px; border: 1px solid #999; }
+    </style>
+  </head>
+  <body>
+    <h1>Content-script test page</h1>
+    <button id="start-selection" type="button">Start selection</button>
+    <section id="noise">This distraction should be hidden.</section>
+    <section id="select-target" data-testid="test-card">Select this custom card.</section>
+
+    <script>
+      const blocked = new URLSearchParams(location.search).has('blocked')
+      const syncData = {
+        settings: {
+          general: {
+            active: true,
+            activeTimeCheck: false,
+            activeTimeFrom: '08:00',
+            activeTimeTo: '17:30',
+            weekdays: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: false, 7: false },
+            showReminderBar: true,
+          },
+          domains: {
+            'example.com': {
+              active: true,
+              blocked,
+              urls: ['127.0.0.1'],
+              sets: {
+                noise: { active: true, title: 'Noise', selectors: ['#noise'] },
+              },
+            },
+          },
+        },
+      }
+      const localData = {}
+      const listeners = []
+
+      function createArea(data) {
+        return {
+          async get(keys) {
+            if (keys === null) return structuredClone(data)
+            const list = Array.isArray(keys) ? keys : [keys]
+            return Object.fromEntries(list.filter((key) => key in data).map((key) => [key, structuredClone(data[key])]))
+          },
+          async set(items) { Object.assign(data, structuredClone(items)) },
+          async remove(keys) {
+            for (const key of Array.isArray(keys) ? keys : [keys]) delete data[key]
+          },
+        }
+      }
+
+      window.chrome = {
+        runtime: {
+          getURL(path) { return `/${path}` },
+          onMessage: { addListener(listener) { listeners.push(listener) } },
+        },
+        storage: { sync: createArea(syncData), local: createArea(localData) },
+      }
+      window.eclipserTest = {
+        localData,
+        syncData,
+        send(message) {
+          return new Promise((resolve) => listeners[0](message, {}, resolve))
+        },
+      }
+      document.querySelector('#start-selection').addEventListener('click', () => {
+        window.eclipserTest.send({ type: 'eclipser/start-selection' })
+      })
+    </script>
+    <script src="/dist/extension/content.js"></script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Eclipser Monthly Release"
+  short_description: "Audit, repair, version, and publish Eclipser"
+  default_prompt: "Use $eclipser-monthly-release to run the complete monthly Eclipser maintenance and release workflow."

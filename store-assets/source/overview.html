@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, initial-scale=1.0" />
+    <title>Eclipser store screenshot</title>
+    <style>
+      @font-face { font-family: DIN; src: url('/src/fonts/DINPro-Regular.woff2'); }
+      @font-face { font-family: DIN; src: url('/src/fonts/DINPro-Medium.woff2'); font-weight: 600; }
+      * { box-sizing: border-box; }
+      html, body { width: 1280px; height: 800px; margin: 0; overflow: hidden; }
+      body {
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        align-items: center;
+        gap: 88px;
+        padding: 72px 116px;
+        color: white;
+        background:
+          radial-gradient(circle at 74% 20%, rgb(19 235 163 / 18%), transparent 28%),
+          #202738;
+        font-family: DIN, system-ui, sans-serif;
+      }
+      .copy { align-self: center; }
+      .brand { display: flex; align-items: center; gap: 18px; margin-bottom: 58px; }
+      .brand img { width: 72px; height: 72px; }
+      .brand span { font-size: 34px; letter-spacing: .03em; }
+      h1 { max-width: 620px; margin: 0 0 24px; font-size: 72px; font-weight: 500; line-height: .98; }
+      p { max-width: 580px; margin: 0; color: #cfd5e2; font-size: 28px; line-height: 1.35; }
+      .green { color: #13eba3; }
+      .frame {
+        width: 330px;
+        height: 630px;
+        padding: 15px;
+        border: 1px solid rgb(255 255 255 / 16%);
+        border-radius: 20px;
+        background: rgb(255 255 255 / 7%);
+        box-shadow: 0 30px 80px rgb(0 0 0 / 38%);
+      }
+      iframe { width: 300px; height: 600px; border: 0; border-radius: 8px; background: #202738; }
+    </style>
+  </head>
+  <body>
+    <div class="copy">
+      <div class="brand"><img src="/imgs/128.png" alt="" /><span>Eclipser</span></div>
+      <h1 id="headline">Hide the noise.<br /><span class="green">Keep the useful web.</span></h1>
+      <p id="subhead">Remove feeds, recommendations, comments, and anything else that steals your attention.</p>
+    </div>
+    <div class="frame"><iframe id="popup" title="Eclipser popup"></iframe></div>
+    <script>
+      const settings = new URLSearchParams(location.search).has('settings')
+      if (settings) {
+        document.querySelector('#headline').innerHTML = 'Focus on<br /><span class="green">your schedule.</span>'
+        document.querySelector('#subhead').textContent = 'Choose the days and times when Eclipser should protect your attention.'
+      }
+      document.querySelector('#popup').src = `/tests/preview.html${settings ? '?settings=1' : ''}`
+    </script>
+  </body>
+</html>

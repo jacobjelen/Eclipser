@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <title>Eclipser popup preview</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import { createDefaultSettings } from '/src/extension/presets.js'
+
+      function createArea(initialData = {}) {
+        const data = initialData
+        return {
+        async get(keys) {
+          if (keys === null) return structuredClone(data)
+          const list = Array.isArray(keys) ? keys : [keys]
+          return Object.fromEntries(list.filter((key) => key in data).map((key) => [key, structuredClone(data[key])]))
+        },
+        async set(items) { Object.assign(data, structuredClone(items)) },
+        async remove(keys) {
+          for (const key of Array.isArray(keys) ? keys : [keys]) delete data[key]
+        },
+        }
+      }
+
+      const sync = createArea({ settings: createDefaultSettings() })
+      const local = createArea()
+
+      window.chrome = {
+        storage: { sync, local },
+        tabs: {
+          async query() { return [{ id: 1 }] },
+          async sendMessage(_tabId, message) {
+            if (message.type.endsWith('get-domain')) return { ok: true, value: 'youtube.com' }
+            if (message.type.endsWith('get-selection-state')) return { ok: true, value: false }
+            return { ok: true }
+          },
+        },
+      }
+
+      await import('/src/index.jsx')
+
+      if (new URLSearchParams(location.search).has('settings')) {
+        const openSettings = () => {
+          const button = document.querySelector('#buttonSettings')
+          if (!button) return false
+          button.click()
+          return true
+        }
+        if (!openSettings()) {
+          const observer = new MutationObserver(() => {
+            if (openSettings()) observer.disconnect()
+          })
+          observer.observe(document.body, { childList: true, subtree: true })
+        }
+      }
+    </script>
+  </body>
+</html>
