@@ -18,8 +18,8 @@ Read `MAINTENANCE.md` completely before acting. Read `references/acceptance.md` 
 5. Repair selectors in `src/extension/presets.js` or narrowly scoped marker code. Prefer stable roles, IDs, `data-*` attributes, and semantic containers; avoid generated classes and personalized text.
 6. Rebuild, reload, refresh, and repeat until every site passes. A browser error, login wall, loading placeholder, rate limit, or automation failure is a blocker, not a pass.
 7. After complete visual evidence, make exactly one patch bump, update `CHANGELOG.md` and `SELECTOR_VERIFICATION.md`, then run `npm run package`, `npm audit --omit=dev`, and `npm audit`.
-8. Push the release commit to GitHub before uploading the exact recorded ZIP to the Chrome Web Store. Submit with automatic publishing enabled and verify the resulting dashboard status.
-9. Return a site-by-site result, version, commit, checksum, Store status, and limitations. Fail closed: never publish with incomplete evidence.
+8. Audit public Store metadata before submission. Describe features naturally; do not include lists of supported sites, brands, locations, or repeated keywords. Chrome classifies such lists as keyword spam even when accurate.
+9. Push the release commit to GitHub before uploading the exact recorded ZIP to the Chrome Web Store. Submit with automatic publishing enabled and verify the resulting dashboard status.
+10. Return a site-by-site result, version, commit, checksum, Store status, and limitations. Fail closed: never publish with incomplete evidence.
 
 Use bounded retries: at most three attempts over fifteen minutes for transient browser or site failures. Never discard unrelated work or perform destructive Git operations.
-

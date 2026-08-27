@@ -20,8 +20,9 @@ Do not claim success or publish unless every gate passes:
 5. Selector match counts and computed visibility support the visual result. A browser error page, login page, consent wall, rate-limit page, empty loading state, or stale screenshot is not evidence.
 6. `npm run package`, `npm audit --omit=dev`, and `npm audit` pass. The ZIP opens cleanly and its version matches `package.json`, `package-lock.json`, and `public/manifest.json`.
 7. `SELECTOR_VERIFICATION.md` and `CHANGELOG.md` record the date, pages checked, result, release ZIP, and SHA-256.
-8. The release commit is pushed to GitHub before uploading the identical ZIP to the Chrome Web Store.
-9. The Web Store dashboard confirms the new version was submitted for review with automatic publishing enabled.
+8. Public Store metadata describes functionality in natural language and contains no lists of supported sites, brands, locations, or repeated search terms.
+9. The release commit is pushed to GitHub before uploading the identical ZIP to the Chrome Web Store.
+10. The Web Store dashboard confirms the new version was submitted for review with automatic publishing enabled.
 
 “100% verified” means every gate above passed for every supported page visible in the current Brave profile during that run. It does not imply coverage of unseen A/B experiments, logged-out variants, other countries, or future site changes.
 
@@ -33,7 +34,7 @@ Do not claim success or publish unless every gate passes:
 4. **Repair:** when a surface remains visible, inspect stable semantic attributes and layout roles; update the narrowest durable selector or structural marker. Avoid generated class names and text tied to personal content.
 5. **Rebuild and repeat:** rerun relevant tests, rebuild, reload, refresh, and visually recheck the failing site plus a regression pass across all sites. Limit transient retries to three attempts over fifteen minutes.
 6. **Release:** after all sites pass, calculate the next version with `npm run bump:patch -- --next`, set it explicitly with `npm run bump:patch -- <version>`, update evidence and changelog, and run all release gates again.
-7. **Publish:** commit `Release <version>`, push `master`, upload `release/eclipser-<version>.zip`, submit for review, enable automatic publishing, and read back the resulting status.
+7. **Publish:** audit the Store copy for keyword spam, commit `Release <version>`, push `master`, upload `release/eclipser-<version>.zip`, submit for review, enable automatic publishing, and read back the resulting status.
 8. **Report:** record the version, commit, ZIP checksum, site-by-site result, Store status, and any limitations. On failure, leave no Web Store submission and report the exact recovery step.
 
 ## Recovery and idempotency
@@ -43,4 +44,3 @@ Do not claim success or publish unless every gate passes:
 - Never upload a different archive from the one whose checksum is recorded and whose source commit was pushed.
 - If GitHub push succeeds but Store submission fails, retain the release commit and ZIP, then retry only the Store step after verifying the same checksum.
 - If a site cannot be validated after bounded retries, do not release. Preserve useful selector fixes locally and report the blocker.
-

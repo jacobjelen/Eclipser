@@ -1,5 +1,11 @@
 # Changelog
 
+## Store metadata correction — 2026-08-27
+
+- Replace the list of supported platform names in the Chrome Web Store description with a functional description of the preset categories.
+- Add a release-process guardrail against lists of sites, brands, locations, or repeated keywords in public Store metadata.
+- No extension code, permissions, privacy behaviour, or packaged files changed.
+
 ## 2.1.0 — 2026-08-24
 
 ### Fixed

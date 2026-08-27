@@ -17,7 +17,7 @@ Privacy disclosure: Eclipser processes the address and page structure of sites y
 Main features:
 
 - Hide feeds, recommendations, comments, sidebars, pop-ups, and other distracting sections.
-- Start quickly with presets for Facebook, LinkedIn, YouTube, Amazon, X, and Netflix.
+- Start quickly with built-in presets for common social, video, shopping, and streaming layouts.
 - Point at an element on any normal website and click to create your own filter.
 - Block an entire configured site behind a calm Eclipser screen.
 - Set active weekdays and times, including schedules that cross midnight.
@@ -61,6 +61,8 @@ Checks schedule boundaries and keeps the toolbar icon and open pages aligned wit
 - Limited Use certification: **Yes**.
 
 The dashboard answers, store description, and `PRIVACY.md` must remain identical in substance. Current policy requires disclosure even for data handled only locally or through Chrome Sync.
+
+Keep the public description focused on functionality. Do not include lists of supported sites or brands; Chrome Web Store classifies those lists as keyword spam (Yellow Argon), even when every named preset is genuinely supported.
 
 ## Assets
 
