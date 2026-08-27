@@ -20,7 +20,7 @@ Do not claim success or publish unless every gate passes:
 5. Selector match counts and computed visibility support the visual result. A browser error page, login page, consent wall, rate-limit page, empty loading state, or stale screenshot is not evidence.
 6. `npm run package`, `npm audit --omit=dev`, and `npm audit` pass. The ZIP opens cleanly and its version matches `package.json`, `package-lock.json`, and `public/manifest.json`.
 7. `SELECTOR_VERIFICATION.md` and `CHANGELOG.md` record the date, pages checked, result, release ZIP, and SHA-256.
-8. Public Store metadata describes functionality in natural language and contains no lists of supported sites, brands, locations, or repeated search terms.
+8. Public Store metadata describes functionality in natural language and contains no lists of supported sites, brands, locations, repeated search terms, or promotional rows of third-party logos.
 9. The release commit is pushed to GitHub before uploading the identical ZIP to the Chrome Web Store.
 10. The Web Store dashboard confirms the new version was submitted for review with automatic publishing enabled.
 

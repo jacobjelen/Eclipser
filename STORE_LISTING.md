@@ -71,7 +71,7 @@ Keep the public description focused on functionality. Do not include lists of su
 - Screenshots: at least one, up to five, each 1280×800 or 640×400 with square corners and no padding.
 - Optional marquee: PNG or JPEG, exactly 1400×560.
 
-Use current screenshots that show the 2.1.0 popup, custom filtering, schedule view, and blocking screen. Do not reuse screenshots of the old UI.
+Use the three current screenshots that show the 2.1.0 filter controls, schedule view, and blocking screen. Do not reuse screenshots of the old UI or promotional graphics containing rows of third-party names or logos.
 
 ## Publisher checklist
 
