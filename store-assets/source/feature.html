@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, initial-scale=1.0" />
+    <title>Eclipser store screenshot</title>
+    <!-- Same layout as overview.html; ?v=blocking or ?v=custom. Uses example domains only. -->
+    
+    <style>
+      @font-face { font-family: DIN; src: url('/src/fonts/DINPro-Regular.woff2'); }
+      @font-face { font-family: DIN; src: url('/src/fonts/DINPro-Medium.woff2'); font-weight: 600; }
+      * { box-sizing: border-box; }
+      html, body { width: 1280px; height: 800px; margin: 0; overflow: hidden; }
+      body {
+        display: grid; grid-template-columns: 1fr 460px; align-items: center; gap: 64px;
+        padding: 72px 100px 72px 116px; color: white; font-family: DIN, system-ui, sans-serif;
+        background: radial-gradient(circle at 74% 20%, rgb(19 235 163 / 18%), transparent 28%), #202738;
+      }
+      .brand { display: flex; align-items: center; gap: 18px; margin-bottom: 58px; }
+      .brand img { width: 72px; height: 72px; }
+      .brand span { font-size: 34px; letter-spacing: .03em; }
+      h1 { max-width: 620px; margin: 0 0 24px; font-size: 72px; font-weight: 500; line-height: .98; }
+      p { max-width: 560px; margin: 0; color: #cfd5e2; font-size: 28px; line-height: 1.35; }
+      .green { color: #13eba3; }
+      .frame { padding: 15px; border: 1px solid rgb(255 255 255 / 16%); border-radius: 20px;
+        background: rgb(255 255 255 / 7%); box-shadow: 0 30px 80px rgb(0 0 0 / 38%); }
+      .win { width: 430px; height: 560px; border-radius: 8px; overflow: hidden; background: #f3f4f7; display: flex; flex-direction: column; }
+      .bar { display: flex; align-items: center; gap: 7px; padding: 10px 12px; background: #dfe2ea; }
+      .dot { width: 10px; height: 10px; border-radius: 50%; background: #b9bfcc; }
+      .url { flex: 1; margin-left: 8px; padding: 5px 12px; border-radius: 12px; background: white; color: #5a6275; font: 13px system-ui; }
+      .page { position: relative; flex: 1; padding: 18px; }
+      .nav { height: 26px; border-radius: 5px; background: #c9ceda; margin-bottom: 16px; }
+      .cols { display: grid; grid-template-columns: 1fr 120px; gap: 14px; }
+      .card { border-radius: 6px; background: white; padding: 12px; margin-bottom: 12px; }
+      .line { height: 9px; border-radius: 4px; background: #d8dce5; margin: 7px 0; }
+      .img { height: 110px; border-radius: 4px; background: #e6e9f0; }
+      .side .card { height: 120px; }
+      /* Selection overlay, matching the extension's picker colours */
+      .sel { position: absolute; border: 2px solid #13eba3; border-radius: 3px; background: rgb(19 235 163 / 25%); }
+      .label { position: absolute; inset: auto 0 0 0; padding: 8px 12px; color: #202738; background: #13eba3;
+        font: 600 13px/18px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .blocked { position: absolute; inset: 0; display: grid; place-content: center; gap: 22px; background: #2f374c; text-align: center; }
+      .blocked img { width: 230px; margin: 0 auto; }
+      .blocked span { font: 500 28px -apple-system, system-ui, sans-serif; }
+    </style>
+  </head>
+  <body>
+    <div>
+      <div class="brand"><img src="/public/imgs/128.png" alt="" /><span>Eclipser</span></div>
+      <h1 id="headline"></h1>
+      <p id="subhead"></p>
+    </div>
+    <div class="frame"><div class="win">
+      <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="url" id="url"></span></div>
+      <div class="page" id="page"></div>
+    </div></div>
+    <script>
+      const custom = new URLSearchParams(location.search).get('v') === 'custom'
+      const lines = (n) => Array.from({ length: n }, (_, i) => `<div class="line" style="width:${92 - i * 13}%"></div>`).join('')
+      const site = `<div class="nav"></div><div class="cols">
+        <div><div class="card"><div class="img"></div>${lines(3)}</div><div class="card"><div class="img"></div>${lines(2)}</div></div>
+        <div class="side"><div class="card" id="target">${lines(5)}</div><div class="card">${lines(4)}</div></div></div>`
+      if (custom) {
+        headline.innerHTML = 'Point. Click.<br /><span class="green">Hidden.</span>'
+        subhead.textContent = 'Pick any section of any website and Eclipser keeps it out of sight.'
+        url.textContent = 'news.example'
+        page.innerHTML = site + '<div class="label">[data-testid="trending"]</div>'
+        const r = document.querySelector('#target').getBoundingClientRect()
+        const p = page.getBoundingClientRect()
+        const sel = document.createElement('div')
+        sel.className = 'sel'
+        Object.assign(sel.style, { left: `${r.left - p.left - 4}px`, top: `${r.top - p.top - 4}px`, width: `${r.width + 8}px`, height: `${r.height + 8}px` })
+        page.append(sel)
+      } else {
+        headline.innerHTML = 'Block a site.<br /><span class="green">Stay on task.</span>'
+        subhead.textContent = 'Put the sites that pull you away behind a calm screen, on your schedule.'
+        url.textContent = 'videos.example'
+        page.innerHTML = site + '<div class="blocked"><img src="/public/imgs/Eclipser_logo.png" alt="Eclipser" /><span>Videos.example is blocked.</span></div>'
+      }
+    </script>
+  </body>
+</html>
