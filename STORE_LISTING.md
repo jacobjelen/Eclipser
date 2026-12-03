@@ -1,4 +1,8 @@
-# Chrome Web Store submission — Eclipser 2.1.0
+# Chrome Web Store submission — Eclipser 2.1.1
+
+## Title
+
+`Eclipser: Hide Distracting Feeds` (from `manifest.json`). No exclamation marks or keyword strings.
 
 ## Single purpose
 
@@ -25,7 +29,7 @@ Main features:
 
 Eclipser is private by design. It has no account, ads, telemetry, analytics, developer server, or remotely hosted code. Your settings stay in Chrome Storage. See the full privacy policy for details.
 
-Version 2.1.0 modernizes the extension, preserves and migrates existing settings, refreshes site selectors, improves performance, and fixes scheduling and messaging errors.
+Version 2.1 modernizes the extension, preserves and migrates existing settings, refreshes site selectors, improves performance, and fixes scheduling and messaging errors.
 
 Focus is a superpower. Keep the useful parts of the web and hide the rest.
 
@@ -62,7 +66,7 @@ Checks schedule boundaries and keeps the toolbar icon and open pages aligned wit
 
 The dashboard answers, store description, and `PRIVACY.md` must remain identical in substance. Current policy requires disclosure even for data handled only locally or through Chrome Sync.
 
-Keep the public description focused on functionality. Do not include lists of supported sites or brands; Chrome Web Store classifies those lists as keyword spam (Yellow Argon), even when every named preset is genuinely supported.
+Keep the public description focused on functionality. Do not include lists of supported sites or brands; Chrome Web Store rejected 2.1.0 twice on 2026-08-27 for spam ("Yellow Nickel"), including after the site list was removed from the description. Keep site names out of the title, description and images.
 
 ## Assets
 
@@ -78,7 +82,7 @@ Use the four current screenshots that show the 2.1.0 filter controls, schedule v
 - [ ] Run `npm ci` on a clean checkout.
 - [ ] Run `npm run check` and confirm all gates are green.
 - [ ] Run the signed-in smoke checklist in `SELECTOR_VERIFICATION.md`.
-- [ ] Run `npm run package` and upload `release/eclipser-2.1.0.zip` to the existing item.
+- [ ] Run `npm run package` and upload `release/eclipser-2.1.1.zip` to the existing item.
 - [ ] Paste the listing copy and permission justifications above.
 - [ ] Upload current screenshots and the small promo tile.
 - [ ] Set the privacy policy URL and complete the Privacy practices disclosures exactly as documented.

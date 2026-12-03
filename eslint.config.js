@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist/**', 'build/**', 'node_modules/**'] },
+  { ignores: ['dist/**', 'build/**', 'release/**', 'node_modules/**'] },
   js.configs.recommended,
   {
     files: ['src/**/*.{js,jsx}', 'scripts/**/*.mjs', 'vite.config.js'],

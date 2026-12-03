@@ -1,27 +1,16 @@
-# Selector verification — 2.1.0
+# Selector verification — 2.1.1
 
-Checked on August 25, 2026 in the publisher's Brave profile after repeatedly rebuilding and reloading the unpacked production extension.
+Checked 2026-12-03 in the publisher's signed-in Chrome profile (Claude in Chrome). Method: `npm run audit:snippets`, then each `release/audit/<preset>.js` injected on the page. It applies the same preset selectors, CSS builder and site markers as the content script, with every filter group on. Raw before/after screenshots are kept outside the repo.
 
-The checks inspected only page structure, selector match counts, and computed visibility. They did not read cookies, browsing history, storage, messages, post text, viewing history, or recommendations.
-
-Every built-in selector also passes a browser syntax test. Automated checks cover specificity-fallback generation, Netflix row classification, settings migration, scheduling, storage limits, domain aliases, and selector creation.
-
-## Signed-in live-site evidence
-
-| Preset | Page checked | Result | Notes |
+| Preset | Page | Result | Match counts by group |
 | --- | --- | --- | --- |
-| Facebook | Signed-in home | Confirmed visually | The first pass exposed a role-less central feed and floating chat shortcuts. A home-only structural marker and geometry-scoped chat markers now hide the complete page below Facebook's top bar. |
-| LinkedIn | Signed-in feed | Confirmed visually | Feed, side columns, social actions, and the redesigned messaging drawer are hidden. The final viewport contains only LinkedIn's top navigation and an empty background. |
-| YouTube | Signed-in home | Confirmed visually | All six filter groups were enabled in the popup. Home recommendations, both guide variants, ads, comments, related results, metadata, and thumbnails are filtered; only the masthead remains on Home. |
-| Amazon | Signed-in `amazon.co.uk` home | Confirmed visually | The current `gwm-Deck`, modular grids, banner carousels, recommendation footer, and footer are hidden. Only Amazon's two navigation bars remain. |
-| X | Signed-in home timeline | Confirmed visually | Timeline, composer, left navigation, right column, Grok drawer, chat drawer, trending, and follow suggestions are hidden. A cooldown retry after X temporarily returned HTTP 429 confirmed that only the timeline tab bar remains. |
-| Netflix | Signed-in browse page | Confirmed visually | Billboard, classified rows, numbered loading skeletons, and member footer are hidden. Only Netflix's top navigation remains. |
+| Facebook | signed-in home | Pass: only top bar remains | feed 2, post 1, nav 1, chat 5, right 1 |
+| LinkedIn | signed-in feed | Pass: only top nav remains | feed 1, social 30, messaging 1, left 1, right 1 |
+| YouTube | signed-in home | Pass: only masthead remains | recommended 4, nav 2, thumbnails 32, info 1, comments 1, related 3 |
+| Amazon | signed-in amazon.co.uk home | Pass: only nav bars remain (plus Amazon's cookie/address prompts) | recommendations 12, banners 1, footer 1 |
+| X | signed-in home | Pass: only timeline tabs remain | feed 3, nav 1, right 5 |
+| Netflix | signed-in browse | **Fixed**: seasonal "featured collection" banner was visible; added `[data-uia="entry-point-background"]`, `[data-uia="entry-point-carousel"]` | featured 1, continueWatching 1, myList 1, recommendations 22 |
 
-## Release smoke test
+Limitation: the injection runs in the page, not the extension's isolated world. It verifies selectors and markers, not extension install/messaging.
 
-The popup and toolbar icon were also checked in Brave. All built-in groups were confirmed active, including the two YouTube groups that are inactive by default; the popup rendered without errors and every tested page had the final selector stylesheet injected.
-
-Publishing artifact: `release/eclipser-2.1.0.zip`  
-SHA-256: `c9ebee44dc4c7cc1beac512f0c188e76cf8358973bedcd823a3f7961eb35b2cd`
-
-If a site runs a different experiment, use **Add New Filter** as an immediate local fallback and record the failing page and filter group for the next preset refresh.
+Release ZIP: `release/eclipser-2.1.1.zip`, SHA-256 recorded in the release commit message.

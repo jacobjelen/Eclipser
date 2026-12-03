@@ -5,7 +5,7 @@ This is the durable operating procedure for Eclipser's monthly selector audit an
 ## Schedule and scope
 
 - Run on the first day of every month in `Europe/Prague`.
-- Audit the built-in presets for Facebook, LinkedIn, YouTube, Amazon, X, and Netflix in the publisher's existing signed-in Brave profile.
+- Audit the built-in presets for Facebook, LinkedIn, YouTube, Amazon, X, and Netflix in the publisher's signed-in browser profile. Either reload the unpacked `dist` build, or run `npm run audit:snippets` and inject `release/audit/<preset>.js` on each page (same selectors and markers as the content script, all groups on).
 - Inspect only page structure, selector matches, computed visibility, and Eclipser UI state. Do not read, copy, or modify account content, messages, history, cookies, recommendations, or settings unrelated to Eclipser.
 - A successful run always creates the next patch release, even when no selector change is required. For example, `2.1.0` becomes `2.1.1`, then `2.1.2`.
 
@@ -14,7 +14,7 @@ This is the durable operating procedure for Eclipser's monthly selector audit an
 Do not claim success or publish unless every gate passes:
 
 1. The Git worktree contains no unrelated or unexplained edits. Update from `origin/master` using a non-destructive fast-forward only.
-2. Brave is controllable, the expected profile is signed in, and the freshly built unpacked extension can be reloaded.
+2. The browser is controllable and the expected profile is signed in.
 3. Every supported site is tested with every built-in filter group active. Refresh after reloading the extension.
 4. Visual inspection confirms the expected chrome remains and distracting page surfaces are absent. Use the site-specific acceptance contract in `.agents/skills/eclipser-monthly-release/references/acceptance.md`.
 5. Selector match counts and computed visibility support the visual result. A browser error page, login page, consent wall, rate-limit page, empty loading state, or stale screenshot is not evidence.

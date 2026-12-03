@@ -9,7 +9,7 @@ Test the signed-in home or browse surface for each preset after reloading the cu
 | YouTube | On Home, only the masthead remains; recommendations, both guide variants, ads, comments, related results, metadata, and thumbnails are absent. |
 | Amazon | Only Amazon's navigation bars remain; modular home grids, banners, carousels, recommendations, and footer are absent. Test the signed-in regional Amazon domain currently used by the profile. |
 | X | Only the timeline tab bar may remain in the content area; timeline, composer, left navigation, right column, Grok/chat drawers, trends, and follow suggestions are absent. |
-| Netflix | Only Netflix's top navigation remains; billboard, content rows, numbered/loading rows, and member footer are absent. |
+| Netflix | Only Netflix's top navigation remains; billboard, seasonal featured-collection banners, content rows, numbered/loading rows, and member footer are absent. |
 
 For every site, save a screenshot and record:
 
