@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1280, initial-scale=1.0" />
     <title>Eclipser store screenshot</title>
-    <!-- Same layout as overview.html; ?v=blocking or ?v=custom. Uses example domains only. -->
+    <!-- Same layout as overview.html; ?v=blocking, ?v=custom (example domains) or ?v=youtube (real before/after from local/, not committed). -->
     
     <style>
       @font-face { font-family: DIN; src: url('/src/fonts/DINPro-Regular.woff2'); }
@@ -16,6 +16,7 @@
         padding: 72px 100px 72px 116px; color: white; font-family: DIN, system-ui, sans-serif;
         background: radial-gradient(circle at 74% 20%, rgb(19 235 163 / 18%), transparent 28%), #202738;
       }
+      .copy { align-self: start; margin-top: 96px; }
       .brand { display: flex; align-items: center; gap: 18px; margin-bottom: 58px; }
       .brand img { width: 72px; height: 72px; }
       .brand span { font-size: 34px; letter-spacing: .03em; }
@@ -39,13 +40,18 @@
       .sel { position: absolute; border: 2px solid #13eba3; border-radius: 3px; background: rgb(19 235 163 / 25%); }
       .label { position: absolute; inset: auto 0 0 0; padding: 8px 12px; color: #202738; background: #13eba3;
         font: 600 13px/18px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .shots { display: grid; gap: 14px; }
+      .shot { position: relative; border-radius: 8px; overflow: hidden; height: 300px; background: #0f0f0f; }
+      .shot img { width: 100%; display: block; }
+      .tag { position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 10px; font: 600 14px DIN, system-ui; color: #202738; background: #cfd5e2; }
+      .tag.on { background: #13eba3; }
       .blocked { position: absolute; inset: 0; display: grid; place-content: center; gap: 22px; background: #2f374c; text-align: center; }
       .blocked img { width: 230px; margin: 0 auto; }
       .blocked span { font: 500 28px -apple-system, system-ui, sans-serif; }
     </style>
   </head>
   <body>
-    <div>
+    <div class="copy">
       <div class="brand"><img src="/public/imgs/128.png" alt="" /><span>Eclipser</span></div>
       <h1 id="headline"></h1>
       <p id="subhead"></p>
@@ -55,12 +61,20 @@
       <div class="page" id="page"></div>
     </div></div>
     <script>
-      const custom = new URLSearchParams(location.search).get('v') === 'custom'
+      const variant = new URLSearchParams(location.search).get('v')
+      const custom = variant === 'custom'
+      if (variant === 'youtube') {
+        headline.innerHTML = 'Same site.<br /><span class="green">No rabbit hole.</span>'
+        subhead.textContent = 'Built-in filters hide recommendations, sidebars and comments, leaving only search.'
+        document.querySelector('.frame').innerHTML = `<div class="shots">
+          <div class="shot"><img src="local/youtube-before.jpg" alt="" /><span class="tag">Before</span></div>
+          <div class="shot"><img src="local/youtube-after.jpg" alt="" /><span class="tag on">With Eclipser</span></div></div>`
+      }
       const lines = (n) => Array.from({ length: n }, (_, i) => `<div class="line" style="width:${92 - i * 13}%"></div>`).join('')
       const site = `<div class="nav"></div><div class="cols">
         <div><div class="card"><div class="img"></div>${lines(3)}</div><div class="card"><div class="img"></div>${lines(2)}</div></div>
         <div class="side"><div class="card" id="target">${lines(5)}</div><div class="card">${lines(4)}</div></div></div>`
-      if (custom) {
+      if (variant === 'youtube') {} else if (custom) {
         headline.innerHTML = 'Point. Click.<br /><span class="green">Hidden.</span>'
         subhead.textContent = 'Pick any section of any website and Eclipser keeps it out of sight.'
         url.textContent = 'news.example'
