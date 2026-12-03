@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.1 — 2026-12-03
+
+- Netflix: hide the new seasonal "featured collection" banner (`entry-point-*`); preset version 8 pushes it to existing users.
+- Store: neutral title without exclamation mark; filters screenshot uses example domains instead of real site names (response to second "Yellow Nickel" spam rejection on 2026-08-27).
+- Add `npm run audit:snippets` for the monthly in-browser selector audit.
+- Update dev dependencies (vite 8.4.1, eslint 10.16.0, vitest 4.1.12) to clear npm audit findings.
+
 ## Store metadata correction — 2026-08-27
 
 - Replace the list of supported platform names in the Chrome Web Store description with a functional description of the preset categories.

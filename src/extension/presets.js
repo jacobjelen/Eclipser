@@ -252,7 +252,12 @@ const presets = {
       featured: {
         title: 'Featured Trailer',
         active: true,
-        selectors: ['.billboard-row', '[data-uia="billboard"]'],
+        selectors: [
+          '.billboard-row',
+          '[data-uia="billboard"]',
+          '[data-uia="entry-point-background"]',
+          '[data-uia="entry-point-carousel"]',
+        ],
       },
       continueWatching: {
         title: 'Continue Watching',

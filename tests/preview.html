@@ -26,7 +26,12 @@
         }
       }
 
-      const sync = createArea({ settings: createDefaultSettings() })
+      // Store screenshots use neutral example domains so listing images name no third-party brands.
+      const genericNames = { 'youtube.com': 'video.example', 'amazon.co.uk': 'shop.example', 'facebook.com': 'social.example', 'linkedin.com': 'work.example', 'x.com': 'posts.example', 'netflix.com': 'stream.example' }
+      const defaults = createDefaultSettings()
+      defaults.domains = Object.fromEntries(Object.entries(defaults.domains).map(([key, value]) =>
+        [genericNames[key] ?? key, { ...value, urls: [genericNames[key] ?? key] }]))
+      const sync = createArea({ settings: defaults })
       const local = createArea()
 
       window.chrome = {
@@ -34,7 +39,7 @@
         tabs: {
           async query() { return [{ id: 1 }] },
           async sendMessage(_tabId, message) {
-            if (message.type.endsWith('get-domain')) return { ok: true, value: 'youtube.com' }
+            if (message.type.endsWith('get-domain')) return { ok: true, value: 'video.example' }
             if (message.type.endsWith('get-selection-state')) return { ok: true, value: false }
             return { ok: true }
           },

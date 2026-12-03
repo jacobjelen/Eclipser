@@ -1,5 +1,5 @@
 export const CURRENT_SCHEMA_VERSION = 2
-export const CURRENT_PRESET_VERSION = 7
+export const CURRENT_PRESET_VERSION = 8
 
 export const LEGACY_SETTINGS_KEY = 'settings'
 export const META_KEY = 'eclipser:meta'
