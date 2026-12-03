@@ -14,6 +14,7 @@
     "lint": "eslint .",
     "bump:patch": "node scripts/bump-version.mjs",
     "audit:snippets": "node scripts/audit/snippets.mjs",
+    "publish:store": "node scripts/publish-store.mjs",
     "check": "npm run lint && npm run test && npm run build",
     "package": "npm run check && node scripts/package.mjs"
   },
