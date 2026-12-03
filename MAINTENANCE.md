@@ -44,3 +44,7 @@ Do not claim success or publish unless every gate passes:
 - Never upload a different archive from the one whose checksum is recorded and whose source commit was pushed.
 - If GitHub push succeeds but Store submission fails, retain the release commit and ZIP, then retry only the Store step after verifying the same checksum.
 - If a site cannot be validated after bounded retries, do not release. Preserve useful selector fixes locally and report the blocker.
+
+## Store publishing via API
+
+Run the **Publish to Chrome Web Store** GitHub Action (manual dispatch) on `master`. It builds the ZIP, prints its SHA-256, uploads it with Chrome Web Store API v2 and submits it for review (`scripts/publish-store.mjs`). Tick *status_only* to just read the review status. Repo secrets: `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET`, `CWS_REFRESH_TOKEN`, `CWS_PUBLISHER_ID`. Listing text and images still change only in the dashboard.

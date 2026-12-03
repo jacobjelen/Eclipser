@@ -1,0 +1,29 @@
+name: Publish to Chrome Web Store
+on:
+  workflow_dispatch:
+    inputs:
+      status_only:
+        description: Only read the store status
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx -y npm@11.6.2 ci
+      - run: npm run package
+        if: ${{ !inputs.status_only }}
+      - run: sha256sum release/*.zip
+        if: ${{ !inputs.status_only }}
+      - run: node scripts/publish-store.mjs ${{ inputs.status_only && '--status-only' || '' }}
+        env:
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
