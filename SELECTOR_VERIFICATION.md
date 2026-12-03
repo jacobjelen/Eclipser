@@ -13,4 +13,5 @@ Checked 2026-12-03 in the publisher's signed-in Chrome profile (Claude in Chrome
 
 Limitation: the injection runs in the page, not the extension's isolated world. It verifies selectors and markers, not extension install/messaging.
 
-Release ZIP: `release/eclipser-2.1.1.zip`, SHA-256 recorded in the release commit message.
+Release ZIP: `release/eclipser-2.1.1.zip`  
+SHA-256: `df3414b1474c611adeb961c367009d88d306b3917c5d357bb36abdd2dd48ab21`
