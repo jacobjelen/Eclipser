@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.1.2 — 2026-12-11
 
 - Eclipser is now open source under the MIT license.
 - The popup asks once for a Chrome Web Store review, 7 days after it is first opened. Dismissing or following the link hides it for good.
