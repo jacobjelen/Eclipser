@@ -64,3 +64,7 @@ The upload ZIP contains only production assets. Source maps, test pages, develop
 ## Support
 
 [Report a bug or request a feature](https://github.com/jacobjelen/Eclipser/issues/new).
+
+## License
+
+[MIT](LICENSE). Free, and it will stay free.

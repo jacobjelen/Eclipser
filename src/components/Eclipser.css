@@ -454,3 +454,28 @@ footer a {
 footer a:hover {
   color: var(--green);
 }
+
+.ratingPrompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ratingPrompt a {
+  color: var(--green);
+}
+
+.ratingClose {
+  padding: 0 4px;
+  color: var(--grey);
+  border: 0;
+  background: none;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ratingClose:hover {
+  color: white;
+}
