@@ -1,8 +1,10 @@
 # Eclipser
 
-Eclipser is a private Chrome extension for hiding distracting page sections, blocking entire sites, and keeping those rules on a schedule.
+Eclipser is a free, open-source, privacy-friendly Chrome extension for hiding distracting page sections, blocking entire sites, and keeping those rules on a schedule.
 
 [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/eclipser-block-feeds-hide/kohioonehhfdggidjcpifjagdcjlkkfb)
+
+![Eclipser popup with filters for the current site](store-assets/screenshots/01-filters.jpg)
 
 ## What it does
 
