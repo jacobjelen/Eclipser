@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.2 — 2026-12-11
+
+- Eclipser is now open source under the MIT license.
+- The popup asks once for a Chrome Web Store review, 7 days after it is first opened. Dismissing or following the link hides it for good.
+
 ## 2.1.1 — 2026-12-03
 
 - Netflix: hide the new seasonal "featured collection" banner (`entry-point-*`); preset version 8 pushes it to existing users.

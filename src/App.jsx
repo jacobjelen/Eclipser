@@ -6,6 +6,7 @@ import DomainList from './components/DomainList.jsx'
 import Footer from './components/Footer.jsx'
 import Menu from './components/Menu.jsx'
 import Pophead from './components/Pophead.jsx'
+import RatingPrompt from './components/RatingPrompt.jsx'
 import Settings from './components/Settings.jsx'
 import { MessageType } from './extension/constants.js'
 import { resolveDomain } from './extension/domains.js'
@@ -83,6 +84,7 @@ export default function App() {
 
       <section id="content">
         {error && <div className="errorBanner" role="alert">{error}</div>}
+        {!settingsVisible && <RatingPrompt />}
         {!pageSupported && !settingsVisible && (
           <div className="notice">Open a normal website to add or preview filters.</div>
         )}

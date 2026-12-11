@@ -19,7 +19,7 @@ Eclipser does not read or store passwords, authentication cookies, form contents
 
 ## Storage and retention
 
-Settings small enough for Chrome Sync are stored through `chrome.storage.sync`, which may synchronize them through the Google account signed into Chrome. Oversized per-domain filter settings are stored through `chrome.storage.local` on the device. This behavior is provided by Chrome and is subject to Google's privacy terms.
+Settings small enough for Chrome Sync are stored through `chrome.storage.sync`, which may synchronize them through the Google account signed into Chrome. Oversized per-domain filter settings are stored through `chrome.storage.local` on the device. The popup also keeps, on the device only, the date it was first opened and whether you dismissed the one-time review request. This behavior is provided by Chrome and is subject to Google's privacy terms.
 
 Settings remain until you delete a filter or domain, choose **Reset all settings and domains**, clear the extension's storage, or uninstall the extension. Eclipser has no developer-operated database.
 

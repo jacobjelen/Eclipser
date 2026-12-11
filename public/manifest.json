@@ -1,7 +1,7 @@
 {
   "name": "Eclipser: Hide Distracting Feeds",
   "short_name": "Eclipser",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "manifest_version": 3,
   "minimum_chrome_version": "102",
   "description": "Hide distracting feeds and page sections, block time-wasting sites, and browse with intention.",
